@@ -1,0 +1,50 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RARE AI</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#100d1c;color:white;font-family:Arial;padding:22px}
+h1{color:#bd83ff;text-align:center;font-size:36px}
+p{text-align:center;color:#c9bddc}
+.card{background:#211936;padding:18px;border-radius:16px;margin-top:18px}
+textarea{width:100%;height:110px;background:#100d1c;color:white;border:1px solid #7652a5;border-radius:10px;padding:12px;font-size:16px}
+button{width:100%;padding:14px;margin-top:12px;background:#933cff;color:white;border:0;border-radius:10px;font-size:17px}
+#answer{white-space:pre-wrap;line-height:1.5}
+</style>
+</head>
+<body>
+<h1>RARE AI</h1>
+<p>Your All-in-One AI Assistant</p>
+
+<div class="card">
+<h2>✨ AI Chat</h2>
+<textarea id="message" placeholder="Ask RARE AI anything..."></textarea>
+<button onclick="askAI()">Send Message</button>
+<h3>AI Response</h3>
+<div id="answer">Your answer will appear here.</div>
+</div>
+
+<script>
+async function askAI(){
+ const message=document.getElementById("message").value.trim();
+ const answer=document.getElementById("answer");
+ if(!message){answer.textContent="Please type a message.";return;}
+ answer.textContent="Thinking...";
+ try{
+  const response=await fetch("/api/chat",{
+   method:"POST",
+   headers:{"Content-Type":"application/json"},
+   body:JSON.stringify({message})
+  });
+  const data=await response.json();
+  answer.textContent=data.reply || data.error || "Something went wrong.";
+ }catch(error){
+  answer.textContent="Connection error. Please try again.";
+ }
+}
+</script>
+</body>
+</html>
