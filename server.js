@@ -27,7 +27,7 @@ app.post("/api/chat", async (req, res) => {
     }
 
     const response = await ai.interactions.create({
-      model: "gemini-2.5-flash",
+      model: "gemini-3.8-flash",
       input: message.trim()
     });
 
